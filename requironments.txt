@@ -1,0 +1,8 @@
+omegaconf
+torch
+sounddevice
+silero
+fastapi
+uvicorn
+numpy
+wave
