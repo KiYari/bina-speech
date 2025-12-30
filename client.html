@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>TTS Client</title>
+</head>
+<body>
+    <h1>Текст в речь</h1>
+    <textarea id="textInput" rows="4" cols="50">Привет, это тест синтеза речи</textarea>
+    <br><br>
+    <button onclick="speak()">Озвучить</button>
+
+    <script>
+        async function speak() {
+            const text = document.getElementById('textInput').value;
+
+            try {
+                const response = await fetch('http://localhost:8001/say', {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json',
+                    },
+                    body: JSON.stringify({ text: text })
+                });
+
+                if (!response.ok) {
+                    throw new Error('Ошибка сервера');
+                }
+
+                // Получаем аудио как Blob
+                const audioBlob = await response.blob();
+                const audioUrl = URL.createObjectURL(audioBlob);
+
+                // Создаем и воспроизводим аудио элемент
+                const audio = new Audio(audioUrl);
+                audio.play();
+
+                // Очищаем URL после воспроизведения
+                audio.onended = () => {
+                    URL.revokeObjectURL(audioUrl);
+                };
+
+            } catch (error) {
+                console.error('Ошибка:', error);
+                alert('Ошибка при воспроизведении: ' + error.message);
+            }
+        }
+    </script>
+</body>
+</html>

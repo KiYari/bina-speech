@@ -5,4 +5,4 @@ silero
 fastapi
 uvicorn
 numpy
-wave
+fastapi-cors
